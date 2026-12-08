@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ирина — логопед в Домодедово | Дети, очно и онлайн</title>
+<meta name="description" content="Логопед Ирина в Домодедово. Логопедический массаж, коррекция звукопроизношения, миофункциональная коррекция, подготовка к школе. Очно и онлайн.">
+<style>
+  /* --- Базовые настройки --- */
+  :root{
+    --primary:#1a7f6b;
+    --primary-dark:#126355;
+    --accent:#f39c12;
+    --bg:#faf8f5;
+    --text:#2c3e50;
+    --muted:#64748b;
+    --white:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(0,0,0,0.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .container{max-width:1040px;margin:0 auto;padding:0 24px}
+  
+  /* --- Кнопки --- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;
+    padding:16px 32px;border-radius:50px;text-decoration:none;
+    font-weight:700;font-size:1rem;transition:all .3s ease;
+    border:none;cursor:pointer;box-shadow:0 4px 15px rgba(243,156,18,0.3);
+  }
+  .btn:hover{background:#e67e22;transform:translateY(-2px);box-shadow:0 6px 20px rgba(243,156,18,0.4)}
+  .btn-outline{
+    background:transparent;color:var(--primary);
+    border:2px solid var(--primary);box-shadow:none;
+  }
+  .btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+
+  /* --- Шапка сайта --- */
+  header{
+    background:linear-gradient(to right, #ffffff, #f4f9f7);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    position:sticky;top:0;z-index:100;
+    border-bottom:1px solid rgba(26,127,107,0.1);
+  }
+  .header-inner{
+    display:flex;flex-wrap:wrap;gap:16px;
+    align-items:center;justify-content:space-between;
+    padding:14px 0;
+  }
+  .logo-container{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .logo-img{height:56px;width:auto;border-radius:50%;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+  .logo-text{font-weight:800;font-size:1.2rem;color:var(--primary);line-height:1.2;}
+  .logo-text span{display:block;font-weight:400;font-size:.8rem;color:var(--muted);}
+  
+  .header-phone{font-weight:700;color:var(--text);text-decoration:none;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+  .header-phone:hover{color:var(--primary)}
+
+  /* --- Главный экран --- */
+  .hero{
+    padding:100px 0;
+    position:relative;
+    background-color:var(--primary-dark);
+    background-image: linear-gradient(rgba(18, 99, 85, 0.85), rgba(18, 99, 85, 0.85)), url('photo_2026-12-06_16-31-29.jpg');
+    background-size:cover;
+    background-position:center;
+    color:#fff;
+  }
+  .hero-content{display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+  .hero-text{flex:1;min-width:300px;position:relative;z-index:1}
+  .hero h1{font-size:2.8rem;line-height:1.2;margin-bottom:20px;color:#fff;letter-spacing:-0.5px}
+  .hero p{font-size:1.2rem;color:#e2e8f0;max-width:540px;margin-bottom:32px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;}
+  
+  .hero-card{
+    flex:1;min-width:280px;background:rgba(255,255,255,0.95);border-radius:var(--radius);
+    padding:32px;box-shadow:var(--shadow);position:relative;z-index:1;
+    border-top:4px solid var(--accent);color:var(--text);
+    backdrop-filter: blur(5px);
+  }
+  .hero-card h3{font-size:1.2rem;margin-bottom:12px;color:var(--primary-dark)}
+  .hero-card p{font-size:.95rem;margin-bottom:20px;color:var(--text)}
+  .hero-card ul{list-style:none;padding:0}
+  .hero-card ul li{
+    display:flex;align-items:flex-start;gap:12px;
+    margin-bottom:12px;font-size:.95rem;font-weight:500;color:var(--text);
+  }
+  .hero-card ul li::before{content:"✓";color:var(--accent);font-weight:900;font-size:1.1rem}
+
+  /* --- Секции --- */
+  section{padding:80px 0}
+  .section-title{text-align:center;margin-bottom:48px}
+  .section-title h2{font-size:2rem;color:var(--primary-dark);margin-bottom:12px}
+  .section-title p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto}
+
+  /* --- Карточки --- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .card{
+    background:var(--white);border-radius:var(--radius);padding:36px 28px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.03);transition:all .3s ease;
+    border:1px solid rgba(0,0,0,0.03);display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(26,127,107,0.2)}
+  .card-icon{
+    width:56px;height:56px;border-radius:16px;background:#e0f2f1;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.5rem;margin-bottom:20px;color:var(--primary);
+  }
+  .card h3{font-size:1.2rem;color:var(--primary-dark);margin-bottom:12px}
+  .card p{font-size:.95rem;color:var(--muted);margin-bottom:20px;flex-grow:1}
+
+  /* --- Блог --- */
+  .blog{background:var(--white)}
+  .blog-card{display:flex;flex-direction:column; padding:0; overflow:hidden; text-decoration:none;}
+  .blog-img{width:100%; height:200px; object-fit:cover; background:#e2e8f0;}
+  .blog-content{padding:24px; display:flex; flex-direction:column; flex-grow:1;}
+  .blog-date{font-size:.8rem; color:var(--accent); font-weight:700; margin-bottom:8px; text-transform:uppercase;}
+  .blog-card h3{font-size:1.1rem; color:var(--primary-dark); margin-bottom:12px;}
+  .blog-card p{font-size:.9rem; color:var(--muted); margin-bottom:16px;}
+  .blog-link{font-weight:600; color:var(--primary); text-decoration:none; font-size:.9rem; margin-top:auto;}
+  .blog-link:hover{text-decoration:underline;}
+
+  /* --- Обо мне с фото --- */
+  .about{background:var(--bg)}
+  .about-inner{display:flex;flex-wrap:wrap;gap:50px;align-items:center}
+  .about-photo{
+    flex-shrink:0; width:300px; height:380px; border-radius:24px;
+    object-fit:cover; box-shadow:var(--shadow);
+    border:8px solid #fff; position:relative;
+  }
+  .about-text{flex:1;min-width:300px}
+  .about-text h2{font-size:1.8rem;color:var(--primary-dark);margin-bottom:20px}
+  .about-text p{margin-bottom:16px;font-size:1.05rem;color:var(--text)}
+  .about-text strong{color:var(--primary-dark)}
+
+  /* --- Галерея кабинета --- */
+  .gallery{background:var(--white)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .gallery-item{
+    border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    position:relative; aspect-ratio: 4/3; cursor:pointer;
+  }
+  .gallery-item img{
+    width:100%;height:100%;object-fit:cover;transition:transform .5s ease;
+  }
+  .gallery-item:hover img{transform:scale(1.05)}
+  .gallery-caption{
+    position:absolute;bottom:0;left:0;right:0;padding:20px;
+    background:linear-gradient(transparent, rgba(0,0,0,0.8));
+    color:#fff;font-weight:600;font-size:1.1rem;
+  }
+
+  /* --- Услуги и цены --- */
+  .price-card{display:flex;flex-direction:column;height:100%}
+  .price-value{font-size:1.5rem;font-weight:800;color:var(--primary);margin-bottom:20px}
+  .price-note{
+    text-align:center;color:var(--text);font-size:1.1rem;margin-top:40px;
+    background:#fff;padding:24px;border-radius:var(--radius);
+    box-shadow:0 4px 15px rgba(0,0,0,0.03);font-weight:500;
+  }
+
+  /* --- Карта и контакты --- */
+  .map-section{background:var(--white); padding:80px 0;}
+  .map-inner{display:flex; flex-wrap:wrap; gap:40px;}
+  .map-info{flex:1; min-width:300px;}
+  .map-info h2{font-size:1.8rem; color:var(--primary-dark); margin-bottom:20px;}
+  .map-info p{color:var(--muted); margin-bottom:24px;}
+  .contact-list{list-style:none; padding:0;}
+  .contact-list li{display:flex; gap:16px; align-items:flex-start; margin-bottom:20px; font-size:1.05rem;}
+  .contact-list li .icon{font-size:1.5rem; color:var(--primary); line-height:1;}
+  .contact-list li strong{display:block; color:var(--text); font-size:1.1rem;}
+  .contact-list li span{color:var(--muted); font-size:.95rem;}
+  .map-wrapper{flex:1.5; min-width:300px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); height:400px;}
+  .map-wrapper iframe{width:100%; height:100%; border:none;}
+
+  /* --- Форма записи --- */
+  .contact{background:var(--primary-dark);color:#fff;position:relative;overflow:hidden}
+  .contact-content{display:flex;flex-wrap:wrap;gap:50px;align-items:center;position:relative;z-index:1}
+  .contact-info{flex:1;min-width:300px}
+  .contact-info h2{color:#fff;font-size:2rem;margin-bottom:20px;text-align:left}
+  .contact-info p{color:#a8dadc;margin-bottom:30px;font-size:1.1rem}
+  .phone-large{display:block;font-size:2rem;font-weight:800;color:#fff;text-decoration:none;margin-bottom:12px}
+  .phone-large:hover{color:var(--accent)}
+  .contact-note{font-size:.9rem;color:#a8dadc;display:flex;align-items:center;gap:8px}
+  .contact-note::before{content:"•";color:var(--accent);font-size:1.5rem}
+
+  .form-wrapper{flex:1;min-width:320px;background:#fff;padding:40px;border-radius:var(--radius);box-shadow:0 20px 40px rgba(0,0,0,0.2)}
+  .form-wrapper h3{color:var(--primary-dark);font-size:1.4rem;margin-bottom:24px;text-align:center}
+  form label{display:block;font-size:.9rem;margin-bottom:6px;color:var(--text);font-weight:600}
+  form input, form textarea{
+    width:100%;padding:14px 16px;border-radius:10px;border:2px solid #e2e8f0;
+    font-size:1rem;font-family:inherit;margin-bottom:18px;transition:border-color .2s;
+    background:#f8fafc;
+  }
+  form input:focus, form textarea:focus{border-color:var(--primary);outline:none;background:#fff}
+  form textarea{resize:vertical;min-height:80px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--muted);margin-bottom:24px;line-height:1.4}
+  .consent input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--primary);flex-shrink:0}
+  .consent a{color:var(--primary);text-decoration:underline}
+  .form-wrapper .btn{width:100%;padding:16px;font-size:1.05rem}
+  .form-success{
+    display:none;background:#e0f2f1;color:var(--primary-dark);
+    padding:20px;border-radius:10px;margin-bottom:20px;font-weight:600;
+    border-left:4px solid var(--primary);text-align:center;
+  }
+
+  /* --- Подвал --- */
+  footer{background:#112a25;color:#6b8a82;text-align:center;padding:30px 0;font-size:.85rem}
+  footer a{color:#a8dadc;text-decoration:none}
+  footer a:hover{color:#fff}
+  .footer-links{margin-top:10px}
+
+  /* --- Мобильная адаптация --- */
+  @media(max-width:768px){
+    .hero{padding:60px 0}
+    .hero h1{font-size:2rem}
+    .contact-info h2{text-align:center}
+    .phone-large{text-align:center}
+    .contact-note{justify-content:center}
+    .form-wrapper{padding:30px 20px}
+    .section-title h2{font-size:1.6rem}
+    .about-photo{width:100%;height:auto;aspect-ratio:4/5}
+    .header-phone{display:none;} 
+    .logo-text{font-size: 1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo-container">
+      <img src="UnJ5S3YktscnEDVGdliqJyyDJS3lzdV_IFNAV_kjTaofjf6daI-ciB-8U-FYRGFuA8nS3zevWojWRbF9zNb7yY5N.jpg" alt="Логотип" class="logo-img">
+      <div class="logo-text">Ирина<span>логопед · Домодедово</span></div>
+    </a>
+    <div style="display:flex;align-items:center;gap:20px">
+      <a href="tel:+79104369551" class="header-phone">
+        <span style="font-size:1.2rem">📞</span> 8 910 436-95-51
+      </a>
+      <a href="#contact" class="btn btn-outline" style="padding:10px 24px;font-size:.9rem">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<!-- Главный экран -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>Помогаю детям говорить чисто и уверенно</h1>
+      <p>Занятия с детьми в Домодедово и онлайн. Постановка звуков, развитие речи, подготовка к школе — в спокойном темпе и с уважением к ребёнку.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Записаться на занятие</a>
+        <a href="tel:+79104369551" class="btn btn-outline" style="color:#fff;border-color:#fff;">Позвонить</a>
+      </div>
+    </div>
+    
+    <div class="hero-card">
+      <h3>Спокойно и без стресса</h3>
+      <p>Первое занятие — это всегда знакомство. Мы просто поиграем и пообщаемся, чтобы ребёнок привык и не боялся.</p>
+      <ul>
+        <li>Логопедический массаж</li>
+        <li>Очно в Домодедово</li>
+        <li>Онлайн из любого города</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Услуги (Обновленный блок с вашими направлениями) -->
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>С чем я помогаю</h2>
+      <p>Комплексный подход к речи вашего ребёнка</p>
+    </div>
+    <div class="cards">
+      
+      <div class="card">
+        <div class="card-icon">💆‍♀️</div>
+        <h3>Логопедический массаж</h3>
+        <p>Специальная техника воздействия на мышцы артикуляционного аппарата для улучшения произношения и тонуса.</p>
+      </div>
+      
+      <div class="card">
+        <div class="card-icon">🗣️</div>
+        <h3>Коррекция звукопроизношения</h3>
+        <p>Постановка и автоматизация правильных звуков. Помогаю детям чисто и уверенно говорить.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">👄</div>
+        <h3>Миофункциональная коррекция</h3>
+        <p>Работа с ротовым дыханием, инфантильным типом глотания, нарушением жевания. Важно для правильного прикуса и речи.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🏥</div>
+        <h3>Подготовка к пластике уздечки</h3>
+        <p>Подготовка к операции и реабилитация после. Улучшаем эластичность уздечки языка для чёткого произношения.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎒</div>
+        <h3>Подготовка к школе</h3>
+        <p>Обучение чтению и письму, развитие звукового анализа, профилактика дисграфии и дислексии.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Занятия онлайн</h3>
+        <p>Тот же комплексный подход через видеосвязь — удобно, если нет возможности приезжать или ребёнок стесняется.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Блог -->
+<section class="blog">
+  <div class="container">
+    <div class="section-title">
+      <h2>Блог и новости</h2>
+      <p>Делюсь полезными материалами, видео и успехами наших учеников</p>
+    </div>
+    <div class="cards">
+      <a href="#" class="card blog-card">
+        <img src="photo_2026-12-06_16-31-32.jpg" alt="Игры для развития речи" class="blog-img">
+        <div class="blog-content">
+          <div class="blog-date">6 декабря 2026</div>
+          <h3>Как играть дома: развиваем речь</h3>
+          <p>Простые упражнения и игры, которые помогут закрепить звуки без скучных занятий.</p>
+          <span class="blog-link">Читать статью →</span>
+        </div>
+      </a>
+      <a href="#" class="card blog-card">
+        <img src="photo_2026-12-06_16-31-20.jpg" alt="Видео-урок" class="blog-img">
+        <div class="blog-content">
+          <div class="blog-date">1 декабря 2026</div>
+          <h3>Видео-урок: артикуляционная гимнастика</h3>
+          <p>Показываю базовые упражнения для языка и губ, которые можно делать перед зеркалом.</p>
+          <span class="blog-link">Смотреть видео →</span>
+        </div>
+      </a>
+      <a href="#" class="card blog-card">
+        <img src="e8e00518-7e3e-4fda-94e0-fe4d7fdcee9e.jpg" alt="Успехи учеников" class="blog-img">
+        <div class="blog-content">
+          <div class="blog-date">25 ноября 2026</div>
+          <h3>Наши успехи: поставили звук «Р»</h3>
+          <p>История одного ученика: как за 2 месяца мы справились с самым сложным звуком.</p>
+          <span class="blog-link">Читать историю →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Обо мне -->
+<section class="about">
+  <div class="container">
+    <div class="about-inner">
+      <img src="e8e00518-7e3e-4fda-94e0-fe4d7fdcee9e.jpg" alt="Ирина, логопед" class="about-photo">
+      <div class="about-text">
+        <h2>Здравствуйте, меня зовут Ирина</h2>
+        <p>Я логопед и работаю с детьми в Домодедово — очно и онлайн. <strong>Помогаю детям преодолеть речевые трудности</strong> и подготовиться к школе.</p>
+        <p>На занятиях главное для меня — чтобы ребёнку было не страшно и интересно. Мы играем, постепенно осваиваем звуки и закрепляем результат, а родители получают понятные рекомендации для занятий дома.</p>
+        <p>Если не уверены, нужен ли логопед вашему ребёнку — позвоните, я подскажу, с чего начать.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Галерея кабинета -->
+<section class="gallery">
+  <div class="container">
+    <div class="section-title">
+      <h2>Мой кабинет</h2>
+      <p>Светлое, безопасное и оборудованное пространство для занятий</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="photo_2026-12-06_16-31-32.jpg" alt="Игровые пособия на занятии">
+        <div class="gallery-caption">Развивающие игры и пособия</div>
+      </div>
+      <div class="gallery-item">
+        <img src="photo_2026-12-06_16-31-20.jpg" alt="Зона релаксации и развития">
+        <div class="gallery-caption">Сенсорные коврики и мебель</div>
+      </div>
+      <div class="gallery-item">
+        <img src="photo_2026-12-06_16-31-29.jpg" alt="Общий вид кабинета логопеда">
+        <div class="gallery-caption">Просторный и светлый кабинет</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Услуги и цены -->
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>Услуги и стоимость</h2>
+      <p>Выберите удобный формат занятий</p>
+    </div>
+    <div class="cards">
+      <div class="card price-card">
+        <div class="card-icon">🏠</div>
+        <h3>Очные занятия</h3>
+        <p>В кабинете в Домодедово: логопедический массаж, коррекция звуков, миофункциональная коррекция, подготовка к школе.</p>
+        <div class="price-value">Уточняйте по телефону</div>
+        <a href="#contact" class="btn btn-outline" style="width:100%">Записаться</a>
+      </div>
+      <div class="card price-card">
+        <div class="card-icon">🌐</div>
+        <h3>Онлайн-занятия</h3>
+        <p>Индивидуальные занятия через видеосвязь. Коррекция звуков и подготовка к школе из любого города.</p>
+        <div class="price-value">Уточняйте по телефону</div>
+        <a href="#contact" class="btn btn-outline" style="width:100%">Записаться</a>
+      </div>
+    </div>
+    <p class="price-note">Стоимость и расписание — <strong>уточняйте по телефону</strong>. Отвечу на вопросы и подскажу, подходит ли формат.</p>
+  </div>
+</section>
+
+<!-- Карта и Контакты -->
+<section class="map-section">
+  <div class="container">
+    <div class="map-inner">
+      <div class="map-info">
+        <h2>Как меня найти</h2>
+        <p>Занятия проходят в уютном кабинете в центре Домодедово. Буду рада видеть вас и вашего малыша!</p>
+        <ul class="contact-list">
+          <li>
+            <span class="icon">📍</span>
+            <div>
+              <strong>Адрес:</strong>
+              <span>Московская обл., г. Домодедово,<br>Каширское шоссе, 7, офис 06</span>
+            </div>
+          </li>
+          <li>
+            <span class="icon">📞</span>
+            <div>
+              <strong>Телефон:</strong>
+              <span><a href="tel:+79104369551" style="color:inherit;text-decoration:none;">8 910 436-95-51</a></span>
+            </div>
+          </li>
+          <li>
+            <span class="icon">✉️</span>
+            <div>
+              <strong>Email:</strong>
+              <span>Irishkvt27@mail.ru</span>
+            </div>
+          </li>
+          <li>
+            <span class="icon">🕒</span>
+            <div>
+              <strong>Режим работы:</strong>
+              <span>Ежедневно с 9:00 до 20:00<br>(по предварительной записи)</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="map-wrapper">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.7613%2C55.4413&z=16&text=%D0%9A%D0%B0%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%207%2C%20%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE&mode=search&lang=ru_RU" allowfullscreen="true"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Форма записи -->
+<section class="contact" id="contact">
+  <div class="container contact-content">
+    <div class="contact-info">
+      <h2>Записаться на занятие</h2>
+      <p>Позвоните или оставьте заявку — я перезвоню в ближайшее время, отвечу на вопросы и подскажу, с чего начать.</p>
+      <a href="tel:+79104369551" class="phone-large">8 910 436-95-51</a>
+      <div class="contact-note">Звонки принимаю ежедневно с 9:00 до 20:00</div>
+    </div>
+
+    <div class="form-wrapper">
+      <h3>Оставить заявку</h3>
+      
+      <div class="form-success" id="formSuccess">
+        Спасибо! Заявка отправлена — я свяжусь с вами в ближайшее время.
+      </div>
+
+      <form id="orderForm" action="https://formspree.io/f/xljndrao" method="POST">
+        <label for="name">Ваше имя</label>
+        <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required>
+
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" placeholder="+7 ___ ___-__-__" required>
+
+        <label for="msg">Кратко о ребёнке</label>
+        <textarea id="msg" name="msg" placeholder="Например: сыну 5 лет, не выговаривает «р»"></textarea>
+
+        <div class="consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <label for="consent">Я согласен(на) на обработку персональных данных согласно <a href="privacy.html" target="_blank">политике конфиденциальности</a></label>
+        </div>
+
+        <button type="submit" class="btn">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Ирина — логопед, г. Домодедово · <a href="tel:+79104369551">8 910 436-95-51</a></p>
+    <p class="footer-links">© 2026 · <a href="privacy.html" target="_blank">Политика конфиденциальности</a></p>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('orderForm');
+  const success = document.getElementById('formSuccess');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        form.style.display = 'none';
+        success.style.display = 'block';
+        form.reset();
+      } else {
+        alert('Не удалось отправить заявку. Позвоните, пожалуйста, по телефону.');
+      }
+    } catch (err) {
+      alert('Ошибка сети. Позвоните, пожалуйста, по телефону.');
+    }
+  });
+</script>
+
+</body>
+</html>
