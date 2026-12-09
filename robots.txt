@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://irinakv27.github.io/sitemap.xml
