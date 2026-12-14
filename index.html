@@ -17,12 +17,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Иконка сайта -->
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
 <title>Ирина — МиоЛогопед в Домодедово | Дети, очно и онлайн</title>
 <meta name="description" content="МиоЛогопед Ирина в Домодедово. Логопедический массаж, коррекция звукопроизношения, миофункциональная коррекция, подготовка к школе. Очно и онлайн.">
 <style>
-  /* --- Базовые настройки --- */
   :root{
     --primary:#1a7f6b;
     --primary-dark:#126355;
@@ -46,7 +44,6 @@
   }
   .container{max-width:1040px;margin:0 auto;padding:0 24px}
   
-  /* --- Кнопки --- */
   .btn{
     display:inline-flex;align-items:center;justify-content:center;
     background:var(--accent);color:#fff;
@@ -61,14 +58,12 @@
   }
   .btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
 
-  /* Кнопки мессенджеров */
   .btn-wa{background:var(--wa-color);box-shadow:0 4px 15px rgba(37,211,102,0.3);}
   .btn-wa:hover{background:#1ebe5d;box-shadow:0 6px 20px rgba(37,211,102,0.4);}
   .btn-tg{background:var(--tg-color);box-shadow:0 4px 15px rgba(0,136,204,0.3);}
   .btn-tg:hover{background:#0077b3;box-shadow:0 6px 20px rgba(0,136,204,0.4);}
   .btn-icon{width:20px;height:20px;margin-right:8px;fill:currentColor;}
 
-  /* Плавающая кнопка WhatsApp */
   .float-wa{
     position:fixed;bottom:30px;right:30px;width:60px;height:60px;
     background:var(--wa-color);border-radius:50%;display:flex;
@@ -78,7 +73,6 @@
   .float-wa:hover{transform:scale(1.1);}
   .float-wa svg{width:35px;height:35px;fill:#fff;}
 
-  /* --- Шапка сайта --- */
   header{
     background:linear-gradient(to right, #ffffff, #f4f9f7);
     box-shadow: 0 4px 15px rgba(0,0,0,0.03);
@@ -98,7 +92,6 @@
   .header-phone{font-weight:700;color:var(--text);text-decoration:none;font-size:1.1rem;display:flex;align-items:center;gap:8px}
   .header-phone:hover{color:var(--primary)}
 
-  /* --- Главный экран --- */
   .hero{
     padding:100px 0;
     position:relative;
@@ -129,13 +122,11 @@
   }
   .hero-card ul li::before{content:"✓";color:var(--accent);font-weight:900;font-size:1.1rem}
 
-  /* --- Секции --- */
   section{padding:80px 0}
   .section-title{text-align:center;margin-bottom:48px}
   .section-title h2{font-size:2rem;color:var(--primary-dark);margin-bottom:12px}
   .section-title p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto}
 
-  /* --- Карточки --- */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
   .card{
     background:var(--white);border-radius:var(--radius);padding:36px 28px;
@@ -151,7 +142,18 @@
   .card h3{font-size:1.2rem;color:var(--primary-dark);margin-bottom:12px}
   .card p{font-size:.95rem;color:var(--muted);margin-bottom:20px;flex-grow:1}
 
-  /* --- Блог --- */
+  /* --- ОТЗЫВЫ (НОВЫЙ БЛОК) --- */
+  .reviews{background:var(--bg)}
+  .review-card{
+    background:var(--white);border-radius:var(--radius);padding:28px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.03);border:1px solid rgba(0,0,0,0.03);
+    display:flex;flex-direction:column;
+  }
+  .review-stars{color:var(--accent);font-size:1.1rem;margin-bottom:12px;letter-spacing:2px;}
+  .review-text{font-size:.95rem;color:var(--text);margin-bottom:16px;flex-grow:1;font-style:italic;}
+  .review-author{font-weight:700;color:var(--primary-dark);font-size:.95rem;}
+  .review-date{font-size:.8rem;color:var(--muted);}
+
   .blog{background:var(--white)}
   .blog-card{display:flex;flex-direction:column; padding:0; overflow:hidden; text-decoration:none;}
   .blog-img{width:100%; height:200px; object-fit:cover; background:#e2e8f0;}
@@ -162,7 +164,6 @@
   .blog-link{font-weight:600; color:var(--primary); text-decoration:none; font-size:.9rem; margin-top:auto;}
   .blog-link:hover{text-decoration:underline;}
 
-  /* --- Обо мне --- */
   .about{background:var(--bg)}
   .about-inner{display:flex;flex-wrap:wrap;gap:50px;align-items:center}
   .about-photo{
@@ -175,7 +176,6 @@
   .about-text p{margin-bottom:16px;font-size:1.05rem;color:var(--text)}
   .about-text strong{color:var(--primary-dark)}
 
-  /* --- Галерея кабинета --- */
   .gallery{background:var(--white)}
   .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
   .gallery-item{
@@ -192,7 +192,6 @@
     color:#fff;font-weight:600;font-size:1.1rem;
   }
 
-  /* --- Услуги и цены --- */
   .price-card{display:flex;flex-direction:column;height:100%}
   .price-value{font-size:1.5rem;font-weight:800;color:var(--primary);margin-bottom:20px}
   .price-note{
@@ -201,7 +200,6 @@
     box-shadow:0 4px 15px rgba(0,0,0,0.03);font-weight:500;
   }
 
-  /* --- Карта и контакты --- */
   .map-section{background:var(--white); padding:80px 0;}
   .map-inner{display:flex; flex-wrap:wrap; gap:40px;}
   .map-info{flex:1; min-width:300px;}
@@ -215,7 +213,6 @@
   .map-wrapper{flex:1.5; min-width:300px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); height:400px;}
   .map-wrapper iframe{width:100%; height:100%; border:none;}
 
-  /* --- Форма записи --- */
   .contact{background:var(--primary-dark);color:#fff;position:relative;overflow:hidden}
   .contact-content{display:flex;flex-wrap:wrap;gap:50px;align-items:center;position:relative;z-index:1}
   .contact-info{flex:1;min-width:300px}
@@ -246,13 +243,11 @@
     border-left:4px solid var(--primary);text-align:center;
   }
 
-  /* --- Подвал --- */
   footer{background:#112a25;color:#6b8a82;text-align:center;padding:30px 0;font-size:.85rem}
   footer a{color:#a8dadc;text-decoration:none}
   footer a:hover{color:#fff}
   .footer-links{margin-top:10px}
 
-  /* --- Мобильная адаптация --- */
   @media(max-width:768px){
     .hero{padding:60px 0}
     .hero h1{font-size:2rem}
@@ -271,7 +266,6 @@
 </head>
 <body>
 
-<!-- Плавающая кнопка WhatsApp -->
 <a href="https://wa.me/79104369551" class="float-wa" target="_blank" title="Написать в WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
@@ -291,7 +285,6 @@
   </div>
 </header>
 
-<!-- Главный экран -->
 <section class="hero">
   <div class="container hero-content">
     <div class="hero-text">
@@ -322,7 +315,6 @@
   </div>
 </section>
 
-<!-- Услуги -->
 <section>
   <div class="container">
     <div class="section-title">
@@ -371,7 +363,7 @@
   </div>
 </section>
 
-<!-- Блог -->
+<!-- БЛОГ -->
 <section class="blog">
   <div class="container">
     <div class="section-title">
@@ -380,7 +372,6 @@
     </div>
     <div class="cards">
       
-      <!-- КАРТОЧКА 1: Игры (Используем новое имя photo_2026-12-06_16-31-32-1.jpg) -->
       <a href="article-games.html" class="card blog-card">
         <img src="photo_2026-12-06_16-31-32-1.jpg" alt="Игры для развития речи" class="blog-img">
         <div class="blog-content">
@@ -391,7 +382,6 @@
         </div>
       </a>
       
-      <!-- КАРТОЧКА 2: Артикуляционная гимнастика (Используем новое имя gimnastika-1.jpg) -->
       <a href="article-gymnastics.html" class="card blog-card">
         <img src="gimnastika-1.jpg" alt="Артикуляционная гимнастика" class="blog-img">
         <div class="blog-content">
@@ -402,7 +392,6 @@
         </div>
       </a>
       
-      <!-- КАРТОЧКА 3: Заглушка (без ссылки) -->
       <a href="#" class="card blog-card">
         <img src="e8e00518-7e3e-4fda-94e0-fe4d7fdcee9e.jpg" alt="Успехи учеников" class="blog-img">
         <div class="blog-content">
@@ -416,7 +405,7 @@
   </div>
 </section>
 
-<!-- Обо мне -->
+<!-- ОБО МНЕ -->
 <section class="about">
   <div class="container">
     <div class="about-inner">
@@ -431,7 +420,7 @@
   </div>
 </section>
 
-<!-- Галерея кабинета -->
+<!-- ГАЛЕРЕЯ -->
 <section class="gallery">
   <div class="container">
     <div class="section-title">
@@ -455,7 +444,41 @@
   </div>
 </section>
 
-<!-- Услуги и цены -->
+<!-- НОВЫЙ БЛОК: ОТЗЫВЫ -->
+<section class="reviews">
+  <div class="container">
+    <div class="section-title">
+      <h2>Отзывы родителей</h2>
+      <p>Что говорят мамы и папы о наших занятиях</p>
+    </div>
+    <div class="cards">
+      
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Сыну 5 лет, никак не мог выговорить "Р". Занимались с Ириной 2 месяца. Результат превзошел ожидания — теперь рычим и не боимся говорить!»</p>
+        <div class="review-author">Анна, мама Миши</div>
+        <div class="review-date">Декабрь 2026</div>
+      </div>
+      
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Очень понравился подход: все в игровой форме, ребенок ходит с удовольствием. Ирина всегда на связи, дает упражнения на дом. Занимались онлайн.»</p>
+        <div class="review-author">Елена, мама Софии</div>
+        <div class="review-date">Ноябрь 2026</div>
+      </div>
+      
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Обратились из-за ротового дыхания. Прошли курс миофункциональной коррекции. Ребенок стал реже болеть, улучшился сон, да и речь стала четче.»</p>
+        <div class="review-author">Ольга, мама Артема</div>
+        <div class="review-date">Октябрь 2026</div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ И ЦЕНЫ -->
 <section>
   <div class="container">
     <div class="section-title">
@@ -482,7 +505,7 @@
   </div>
 </section>
 
-<!-- Карта и Контакты -->
+<!-- КАРТА И КОНТАКТЫ -->
 <section class="map-section">
   <div class="container">
     <div class="map-inner">
@@ -527,7 +550,7 @@
   </div>
 </section>
 
-<!-- Форма записи -->
+<!-- ФОРМА ЗАПИСИ -->
 <section class="contact" id="contact">
   <div class="container contact-content">
     <div class="contact-info">
