@@ -252,6 +252,18 @@
   footer a:hover{color:#fff}
   .footer-links{margin-top:10px}
 
+  /* --- Видеоотзывы --- */
+  .video-reviews{background:var(--bg)}
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .video-card{
+    background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;border:1px solid rgba(0,0,0,0.03);
+  }
+  .video-card video{width:100%;display:block;background:#000;}
+  .video-caption{padding:20px;text-align:center;}
+  .video-caption strong{color:var(--primary-dark);}
+  .video-caption span{color:var(--muted);font-size:.9rem;}
+
   @media(max-width:768px){
     .hero{padding:60px 0}
     .hero h1{font-size:2rem}
@@ -478,6 +490,29 @@
     </div>
   </div>
 </section>
+
+<!-- ВИДЕООТЗЫВ -->
+<section class="video-reviews">
+  <div class="container">
+    <div class="section-title">
+      <h2>Видеоотзыв</h2>
+      <p>Родители рассказывают о занятиях и результатах</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card">
+        <video controls preload="metadata">
+          <source src="otzyv-anna.mp4" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+        <div class="video-caption">
+          <strong>Анна, мама Миши</strong><br>
+          <span>Декабрь 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /ВИДЕООТЗЫВ -->
 
 <section>
   <div class="container">
